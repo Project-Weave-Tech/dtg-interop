@@ -228,7 +228,7 @@
       "https://github.com/berkmancenter/keyring-bifold"
     ]
   },
-  "updated": "2026-11-01",
+  "updated": "2026-11-19",
   "ceremonies": [
     {
       "ceremony": "vtc-member-onboarding",
@@ -256,6 +256,33 @@
         {
           "label": "keyring-wallet",
           "url": "https://github.com/berkmancenter/keyring-wallet"
+        }
+      ]
+    },
+    {
+      "ceremony": "shared-connect",
+      "roles": [
+        "inviter",
+        "responder"
+      ],
+      "status": "runs",
+      "note": "Both roles in keyring-bifold main and in wallet builds from 278.19, behind developer switches; no public release yet. Compiled from the pull requests, 19 Nov 2026.",
+      "evidence": [
+        {
+          "label": "keyring-bifold PR 947: shared-connect, scanner side",
+          "url": "https://github.com/berkmancenter/keyring-bifold/pull/947"
+        },
+        {
+          "label": "keyring-bifold PR 963: the ceremony from the inviter's side",
+          "url": "https://github.com/berkmancenter/keyring-bifold/pull/963"
+        },
+        {
+          "label": "keyring-bifold PR 988: digests compared as bytes",
+          "url": "https://github.com/berkmancenter/keyring-bifold/pull/988"
+        },
+        {
+          "label": "keyring-wallet PR 928: pin for build 278.19",
+          "url": "https://github.com/berkmancenter/keyring-wallet/pull/928"
         }
       ]
     }
