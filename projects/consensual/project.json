@@ -199,7 +199,7 @@
       "https://git.myceli.al/consensual/substrate"
     ]
   },
-  "updated": "2026-11-04",
+  "updated": "2026-11-19",
   "logo": "logo-consensual.png",
   "ceremonies": [
     {
@@ -208,9 +208,13 @@
         "inviter",
         "responder"
       ],
-      "status": "committed",
-      "note": "Co-author of the shared-connect drafts.",
+      "status": "building",
+      "note": "Both roles of 0.1 in the published Geb command line (geb shared invite --flow 0.1, geb shared scan), carried as TSP over Nostr relays; no VTI mediator carrier, and Geb's default is its own 0.2. The phone and web app were not checked. Co-author of the drafts. Compiled from the public download, 19 Nov 2026.",
       "evidence": [
+        {
+          "label": "Geb CLI 0.5.35, public download",
+          "url": "https://app.consensu.al/download/"
+        },
         {
           "label": "Trust Tasks TF issue 1034",
           "url": "https://github.com/trustoverip/dtgwg-trust-tasks-tf/issues/1034"
