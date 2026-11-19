@@ -2,23 +2,6 @@
   "$comment": "Ceremonies: multi-step flows composed of Trust Tasks, as defined in the DTGWG ceremony format or by a project. Who implements which ceremony is said in each project's row (ceremonies[]); the board joins both.",
   "ceremonies": [
     {
-      "id": "encounter-scan",
-      "title": "Encounter scan",
-      "summary": "One person shows a contact card with a fresh challenge, the other scans it; each issues a relationship credential bound to both challenges. Works connected or offline.",
-      "home": "project",
-      "definedBy": "rltp",
-      "version": "0.25",
-      "status": "draft",
-      "definition": "https://github.com/real-life-org/trust-protocol/blob/main/interop/ceremonies/encounter-scan.ceremony.json",
-      "tasks": [
-        "https://real-life.org/trust-tasks/spec/encounter-bundle/0.1",
-        "https://real-life.org/trust-tasks/spec/encounter-credential-delivery/0.1"
-      ],
-      "scenarios": [
-        "connect"
-      ]
-    },
-    {
       "id": "shared-connect",
       "title": "shared-connect",
       "summary": "One person shows a code or sends a link naming a per-encounter identifier with its relays; the other scans it and proposes the relationship, the first accepts, and both issue a relationship credential to each other. Proposed as one ceremony for Keyring, Consensual and RLTP on registry tasks.",

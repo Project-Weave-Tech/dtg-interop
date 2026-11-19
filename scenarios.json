@@ -23,10 +23,6 @@
           "oneOf": [
             {
               "kind": "ceremony",
-              "id": "encounter-scan"
-            },
-            {
-              "kind": "ceremony",
               "id": "shared-connect"
             },
             {
