@@ -315,7 +315,7 @@
     "kind": "project",
     "date": "2026-10-31"
   },
-  "updated": "2026-11-01",
+  "updated": "2026-11-19",
   "ceremonies": [
     {
       "ceremony": "encounter-scan",
@@ -338,9 +338,21 @@
         "inviter",
         "responder"
       ],
-      "status": "committed",
-      "note": "Co-author of the proposal; the app follows once the registry text settles.",
+      "status": "runs",
+      "note": "In the Web of Trust app since app-v3.2.1, both roles, through a VTI mediator; one did:peer:2 per encounter. Co-author of the proposal.",
       "evidence": [
+        {
+          "label": "web-of-trust PR 530: the ceremony in the app, both directions",
+          "url": "https://github.com/real-life-org/web-of-trust/pull/530"
+        },
+        {
+          "label": "shared-connect.ceremony.json",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/interop/ceremonies/shared-connect.ceremony.json"
+        },
+        {
+          "label": "shared-connect vectors",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/vectors/shared-connect.json"
+        },
         {
           "label": "Trust Tasks TF issue 1034",
           "url": "https://github.com/trustoverip/dtgwg-trust-tasks-tf/issues/1034"
