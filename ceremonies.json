@@ -21,13 +21,14 @@
     {
       "id": "shared-connect",
       "title": "shared-connect",
-      "summary": "A code or link carries a signed relationship proposal; the other side accepts and issues a relationship credential, the first may issue one back. Proposed as one ceremony for Keyring, Consensual and RLTP on registry tasks.",
+      "summary": "One person shows a code or sends a link naming a per-encounter identifier with its relays; the other scans it and proposes the relationship, the first accepts, and both issue a relationship credential to each other. Proposed as one ceremony for Keyring, Consensual and RLTP on registry tasks.",
       "home": "registry",
       "version": "0.1",
       "status": "proposed",
       "definition": "https://github.com/trustoverip/dtgwg-trust-tasks-tf/issues/1034",
+      "note": "Not in the registry yet. The definition as implemented (three steps: propose, issue by the inviter, issue by the responder) is kept at https://github.com/real-life-org/trust-protocol/blob/main/interop/ceremonies/shared-connect.ceremony.json.",
       "tasks": [
-        "https://trusttasks.org/spec/vrc/relationships/propose/0.2",
+        "https://trusttasks.org/spec/vrc/relationships/propose/0.1",
         "https://trusttasks.org/spec/vrc/relationships/issue/0.1"
       ],
       "scenarios": [

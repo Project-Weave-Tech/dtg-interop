@@ -86,6 +86,62 @@
           }
         ]
       }
+    },
+    {
+      "subjects": [
+        {
+          "kind": "ceremony",
+          "id": "shared-connect"
+        },
+        {
+          "kind": "task",
+          "id": "https://trusttasks.org/spec/vrc/relationships/propose/0.1"
+        },
+        {
+          "kind": "task",
+          "id": "https://trusttasks.org/spec/vrc/relationships/issue/0.1"
+        },
+        {
+          "kind": "credential",
+          "id": "VRC"
+        },
+        {
+          "kind": "basic",
+          "id": "did-resolution"
+        },
+        {
+          "kind": "basic",
+          "id": "same-carrier"
+        }
+      ],
+      "date": "2026-11-10",
+      "sides": [
+        {
+          "project": "rltp",
+          "version": "Web of Trust app, web-of-trust PR 530 (released as app-v3.2.1), @real-life/trust-protocol 0.18.0"
+        },
+        {
+          "project": "keyring",
+          "version": "Keyring dev build with keyring-bifold PR 988"
+        }
+      ],
+      "outcome": "pass",
+      "note": "Two phones, one QR code, both directions: Keyring scanned a code shown by the Web of Trust app, and the Web of Trust app scanned a code shown by Keyring. Each time the scanner proposed, the inviter accepted, both issued a relationship credential and both stored the other's; both apps showed the contact. Identifiers were one did:peer:2 per encounter, documents travelled as TSP through the inviter's VTI mediator (mediator.web-of-trust.de one way, Keyring's the other), routed, in the registry's TSP binding envelope. Not covered: names (Keyring sends none, the contact shows unnamed) and the offline return code.",
+      "protocol": "https://github.com/real-life-org/web-of-trust/pull/530",
+      "vectors": [
+        {
+          "label": "shared-connect vectors (link, six documents, return code)",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/vectors/shared-connect.json"
+        },
+        {
+          "label": "Ceremony definition, three steps",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/interop/ceremonies/shared-connect.ceremony.json"
+        },
+        {
+          "label": "keyring-bifold PR 988",
+          "url": "https://github.com/berkmancenter/keyring-bifold/pull/988"
+        }
+      ]
     }
   ]
 }
