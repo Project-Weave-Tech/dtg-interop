@@ -209,7 +209,7 @@
         "responder"
       ],
       "status": "building",
-      "note": "Both roles of 0.1 in the published Geb command line (geb shared invite --flow 0.1, geb shared scan), carried as TSP over Nostr relays; no VTI mediator carrier, and Geb's default is its own 0.2. The phone and web app were not checked. Co-author of the drafts. Compiled from the public download, 19 Nov 2026.",
+      "note": "Both roles of 0.1 in the published Geb command line (geb shared invite --flow 0.1, geb shared scan), as TSP over Nostr relays; no VTI mediator carrier; Geb's default is its own 0.2. Phone and web app not checked. Compiled from the public download, 19 Nov 2026.",
       "evidence": [
         {
           "label": "Geb CLI 0.5.35, public download",
