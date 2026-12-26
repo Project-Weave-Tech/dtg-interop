@@ -1,28 +1,33 @@
 {
   "slug": "keyring",
-  "name": "Keyring (Harvard Applied Technology Lab)",
+  "name": "OpenVTI Keyring",
   "purpose": "Phone wallet for your own identity, your relationships and the communities you belong to.",
   "logo": "logo-keyring.png",
   "licence": "Apache-2.0",
   "repositories": [
-    "https://github.com/berkmancenter/keyring-wallet",
-    "https://github.com/berkmancenter/keyring-bifold"
+    "https://github.com/OpenVTC/openvti-keyring"
   ],
   "apps": [
     {
       "kind": "android",
-      "label": "Keyring on Google Play",
-      "url": "https://play.google.com/store/apps/details?id=asml.bkc.harvard.wallet",
-      "status": "alpha"
+      "label": "OpenVTI Keyring on Google Play (open testing)",
+      "url": "https://play.google.com/store/apps/details?id=org.openvti.keyring",
+      "status": "beta"
+    },
+    {
+      "kind": "ios",
+      "label": "OpenVTI Keyring on TestFlight",
+      "url": "https://testflight.apple.com/join/NQYt25SQ",
+      "status": "beta"
     }
   ],
   "stack": {
     "didMethods": "did:peer, did:key, did:webvh",
     "credentials": "DTG credentials (W3C VC 2.0, eddsa-jcs-2022 and eddsa-rdfc-2022): VRC, witness and vetting statements, VMC, VAC, VIC; pre-core Witness/Endorsement types too",
-    "transport": "DIDComm v1/v2 between wallets; TSP (Rev 3 / 1.0) on the VTI peer leg",
-    "trustTasks": "@openvtc/trust-tasks ^0.27.8; about 100 registry types (vtc, vta, vetting, acl, auth, vault, credential-exchange, witness, vrc)",
+    "transport": "TSP (Rev 3 / 1.0) or DIDComm v2 with agents and communities, chosen per peer; DIDComm between wallets",
+    "trustTasks": "@openvtc/trust-tasks 0.27.8; about 180 registry types (vtc, vta, vetting, acl, auth, vault, credential-exchange, witness, vrc, rooms, hcp)",
     "groups": "joins VTI communities; no group model of its own documented",
-    "devices": "one wallet per device; did:peer and did:key on the device, did:webvh personas via a VTA"
+    "devices": "one wallet per phone; did:peer and did:key on the phone, did:webvh personas via a VTA; further devices are added, named and removed on the agent"
   },
   "facets": {
     "didMethods": [
@@ -76,12 +81,12 @@
       "note": "Both the DTG Core statement form and the pre-core Witness/Endorsement types appear in the code; VC 1.1 contexts appear too.",
       "evidence": [
         {
-          "label": "keyring-bifold",
-          "url": "https://github.com/berkmancenter/keyring-bifold"
+          "label": "openvti-keyring: packages/core/src/modules/vrc",
+          "url": "https://github.com/OpenVTC/openvti-keyring/tree/main/packages/core/src/modules/vrc"
         },
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring: packages/vrc-contexts",
+          "url": "https://github.com/OpenVTC/openvti-keyring/tree/main/packages/vrc-contexts"
         }
       ]
     }
@@ -92,11 +97,15 @@
       "via": "mediator",
       "viaName": "VTI mediator",
       "status": "runs",
-      "note": "Peer leg to the agent (VTA); TSP Rev 3 also in the code.",
+      "note": "With agents (VTA) and communities, chosen per peer; TSP Rev 3 also in the code.",
       "evidence": [
         {
-          "label": "keyring-wallet README",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring: packages/credo-tsp-adapter",
+          "url": "https://github.com/OpenVTC/openvti-keyring/tree/main/packages/credo-tsp-adapter"
+        },
+        {
+          "label": "openvti-keyring README",
+          "url": "https://github.com/OpenVTC/openvti-keyring#readme"
         }
       ]
     },
@@ -105,11 +114,11 @@
       "via": "mediator",
       "viaName": "DIDComm mediators",
       "status": "runs",
-      "note": "Wallet to wallet; DIDComm v1 also in the code.",
+      "note": "With agents and communities, chosen per peer. Between wallets the README says DIDComm; chat over DIDComm v2 is listed as planned.",
       "evidence": [
         {
-          "label": "keyring-wallet README",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring README",
+          "url": "https://github.com/OpenVTC/openvti-keyring#readme"
         }
       ]
     }
@@ -123,8 +132,12 @@
       "note": "Community rooms: read, post, accept offers.",
       "evidence": [
         {
-          "label": "keyring-wallet README",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring: packages/core/src/modules/rooms",
+          "url": "https://github.com/OpenVTC/openvti-keyring/tree/main/packages/core/src/modules/rooms"
+        },
+        {
+          "label": "Rooms plan",
+          "url": "https://github.com/OpenVTC/openvti-keyring/blob/main/docs/plans/openvtc-rooms-plan.md"
         }
       ]
     }
@@ -139,11 +152,15 @@
       }
     ],
     "typesFile": "trust-tasks.json",
-    "note": "@openvtc/trust-tasks ^0.27.8 in keyring-bifold; older 0.6 to 0.9 pins in the tsp-reference stages of keyring-wallet.",
+    "note": "@openvtc/trust-tasks 0.27.8 at the root and in packages/core; older 0.6 to 0.9 pins in the tsp-reference stages.",
     "evidence": [
       {
-        "label": "keyring-bifold",
-        "url": "https://github.com/berkmancenter/keyring-bifold"
+        "label": "openvti-keyring: packages/core/src/modules/trust-tasks",
+        "url": "https://github.com/OpenVTC/openvti-keyring/tree/main/packages/core/src/modules/trust-tasks"
+      },
+      {
+        "label": "openvti-keyring: package.json",
+        "url": "https://github.com/OpenVTC/openvti-keyring/blob/main/package.json"
       }
     ]
   },
@@ -154,28 +171,28 @@
       "note": "did:peer and did:key on device; did:webvh via VTA.",
       "evidence": [
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring README",
+          "url": "https://github.com/OpenVTC/openvti-keyring#readme"
         }
       ]
     },
     "same-carrier": {
       "status": "stated",
-      "note": "TSP only on the VTI peer leg; VRC path over DIDComm.",
+      "note": "TSP with agents and communities; the shared-connect path carries the VRC over TSP, the wallet-to-wallet path over DIDComm.",
       "evidence": [
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring: packages/credo-tsp-adapter",
+          "url": "https://github.com/OpenVTC/openvti-keyring/tree/main/packages/credo-tsp-adapter"
         }
       ]
     },
     "document-framework": {
       "status": "stated",
-      "note": "Trust Tasks 0.9.0 on the DIDComm path.",
+      "note": "Trust Task documents from @openvtc/trust-tasks 0.27.8, on TSP and on DIDComm.",
       "evidence": [
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring: packages/trust-tasks",
+          "url": "https://github.com/OpenVTC/openvti-keyring/tree/main/packages/trust-tasks"
         }
       ]
     },
@@ -184,8 +201,8 @@
       "note": "@openvtc/trust-tasks includes trust-task-error; whether the wallet shows it is not documented.",
       "evidence": [
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring: packages/trust-tasks",
+          "url": "https://github.com/OpenVTC/openvti-keyring/tree/main/packages/trust-tasks"
         }
       ]
     },
@@ -194,8 +211,8 @@
       "note": "Joins communities through a VTA, which reads the VTC trust registry.",
       "evidence": [
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring README",
+          "url": "https://github.com/OpenVTC/openvti-keyring#readme"
         }
       ]
     },
@@ -204,8 +221,8 @@
       "note": "MLS data rooms via the VTA; what a newcomer may read follows the host's epoch chain.",
       "evidence": [
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "Rooms plan",
+          "url": "https://github.com/OpenVTC/openvti-keyring/blob/main/docs/plans/openvtc-rooms-plan.md"
         }
       ]
     },
@@ -214,21 +231,20 @@
       "note": "MLS data rooms via the VTA; removing a leaf rotates the epoch (MLS PCS). Not stated as a cross-app property.",
       "evidence": [
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "Rooms plan",
+          "url": "https://github.com/OpenVTC/openvti-keyring/blob/main/docs/plans/openvtc-rooms-plan.md"
         }
       ]
     }
   },
   "provenance": {
     "kind": "public",
-    "date": "2026-10-30",
+    "date": "2026-12-26",
     "sources": [
-      "https://github.com/berkmancenter/keyring-wallet",
-      "https://github.com/berkmancenter/keyring-bifold"
+      "https://github.com/OpenVTC/openvti-keyring"
     ]
   },
-  "updated": "2026-11-19",
+  "updated": "2026-12-26",
   "ceremonies": [
     {
       "ceremony": "vtc-member-onboarding",
@@ -239,8 +255,8 @@
       "note": "Joins a VTC by QR and holds the membership credential.",
       "evidence": [
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring README",
+          "url": "https://github.com/OpenVTC/openvti-keyring#readme"
         }
       ]
     },
@@ -254,8 +270,8 @@
       "note": "vetting/request, session, attestation and decline tasks in the wallet.",
       "evidence": [
         {
-          "label": "keyring-wallet",
-          "url": "https://github.com/berkmancenter/keyring-wallet"
+          "label": "openvti-keyring README",
+          "url": "https://github.com/OpenVTC/openvti-keyring#readme"
         }
       ]
     },
@@ -266,23 +282,19 @@
         "responder"
       ],
       "status": "runs",
-      "note": "Both roles in keyring-bifold main and in wallet builds from 278.19, behind developer switches; no public release yet. Compiled from the pull requests, 19 Nov 2026.",
+      "note": "Both roles in the code on main, each behind a developer switch that is off by default.",
       "evidence": [
         {
-          "label": "keyring-bifold PR 947: shared-connect, scanner side",
-          "url": "https://github.com/berkmancenter/keyring-bifold/pull/947"
+          "label": "Scanner side: SharedConnect.tsx",
+          "url": "https://github.com/OpenVTC/openvti-keyring/blob/main/packages/core/src/modules/trust-tasks/screens/SharedConnect.tsx"
         },
         {
-          "label": "keyring-bifold PR 963: the ceremony from the inviter's side",
-          "url": "https://github.com/berkmancenter/keyring-bifold/pull/963"
+          "label": "Inviter side: SharedConnectInvite.tsx",
+          "url": "https://github.com/OpenVTC/openvti-keyring/blob/main/packages/core/src/modules/trust-tasks/screens/SharedConnectInvite.tsx"
         },
         {
-          "label": "keyring-bifold PR 988: digests compared as bytes",
-          "url": "https://github.com/berkmancenter/keyring-bifold/pull/988"
-        },
-        {
-          "label": "keyring-wallet PR 928: pin for build 278.19",
-          "url": "https://github.com/berkmancenter/keyring-wallet/pull/928"
+          "label": "The developer switches: sharedConnectFlag.ts",
+          "url": "https://github.com/OpenVTC/openvti-keyring/blob/main/packages/core/src/modules/trust-tasks/module/sharedConnectFlag.ts"
         }
       ]
     }

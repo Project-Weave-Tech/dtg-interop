@@ -91,6 +91,7 @@
           "status": {
             "enum": [
               "live",
+              "beta",
               "alpha",
               "prototype"
             ]
