@@ -477,7 +477,7 @@ class Component extends DCLogic {
     };
     const isPub = (p) => !p.provenance || p.provenance.kind !== 'project';
 
-    const head = { generated: this.fmt(d.generated), repo, addProject: repo + '/tree/main/projects' };
+    const head = { generated: this.fmt(d.generated), repo, addProject: repo + '/issues/new?template=add-project.yml' };
 
     const COLS = [
       ['didMethods', 'DID methods'], ['credentials', 'Credentials'], ['trustTasks', 'Trust Tasks'], ['messaging', 'Messaging'], ['replication', 'Replication'],

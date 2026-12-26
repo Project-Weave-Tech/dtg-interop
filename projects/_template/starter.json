@@ -1,0 +1,16 @@
+{
+  "slug": "your-project",
+  "name": "Your Project",
+  "purpose": "One sentence on what the project sets out to do.",
+  "licence": "Apache-2.0",
+  "repositories": [
+    "https://github.com/your-org/your-repo"
+  ],
+  "stack": {},
+  "basics": {},
+  "provenance": {
+    "kind": "project",
+    "date": "2026-01-01"
+  },
+  "updated": "2026-01-01"
+}

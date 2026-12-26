@@ -1,0 +1,84 @@
+name: Add a project
+description: Put your implementation on the board. Five fields are enough; a maintainer turns them into a row.
+title: "Add project: "
+labels: ["project"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        The board lists **software with public code** that implements a part of the decentralized trust graph: identifiers, credentials, messaging, groups, wallets, agents, registries.
+
+        Fill in what you know and leave the rest empty. A maintainer turns this into `projects/<slug>/project.json` and links the commit here; after that the row is yours to correct. This issue is public.
+
+        Prefer to write the row yourself, or have an AI agent do it? See [`AGENTS.md`](https://github.com/Project-Weave-Tech/dtg-interop/blob/main/AGENTS.md#new-to-the-board).
+  - type: input
+    id: name
+    attributes:
+      label: Project name
+    validations:
+      required: true
+  - type: input
+    id: purpose
+    attributes:
+      label: What it sets out to do
+      description: One sentence, at most 160 characters, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: repositories
+    attributes:
+      label: Repositories
+      description: One URL per line.
+      placeholder: https://github.com/your-org/your-repo
+    validations:
+      required: true
+  - type: dropdown
+    id: relation
+    attributes:
+      label: Your relation to the project
+      description: A row entered by the project is marked as confirmed; a suggestion is marked as compiled from public sources until the project confirms it.
+      options:
+        - I work on it
+        - I am suggesting it
+    validations:
+      required: true
+  - type: input
+    id: licence
+    attributes:
+      label: Licence
+      placeholder: Apache-2.0
+  - type: input
+    id: website
+    attributes:
+      label: Website or documentation
+  - type: textarea
+    id: apps
+    attributes:
+      label: Where to try it
+      description: App store links, a web app, a CLI, a simulator. One per line, with a word on what it is.
+  - type: textarea
+    id: stack
+    attributes:
+      label: What it is built on
+      description: As far as you know it. DID methods, credential format and proof, how messages travel, how groups work, how several devices work, Trust Tasks.
+      placeholder: |
+        DID methods: did:key
+        Credentials: W3C VC 2.0, eddsa-jcs-2022
+        Messaging: DIDComm v2 through a mediator
+        Groups: none yet
+  - type: checkboxes
+    id: scenarios
+    attributes:
+      label: Scenarios you could play with another project
+      description: The board's scenarios; tick what your code could take part in today or soon.
+      options:
+        - label: Connect across apps
+        - label: Write each other
+        - label: Prove membership to another app
+        - label: Your credentials in several apps
+        - label: Same group in two apps
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: People to ask, what another project can try against you today, what you cannot show yet.

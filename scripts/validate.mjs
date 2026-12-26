@@ -61,6 +61,8 @@ for (const slug of folders('projects')) {
   }
   projects.set(slug, row)
 }
+// The starter is the smallest row a new project begins with: it must stay valid.
+check(S.project, read('projects/_template/starter.json'), 'projects/_template/starter.json')
 // The template is what agents copy: it must stay valid and name only real ids.
 {
   const file = 'projects/_template/project.json'

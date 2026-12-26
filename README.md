@@ -6,6 +6,8 @@ Board: https://project-weave-tech.github.io/dtg-interop/ (data: [`site/dist/data
 
 The wider picture (communities, projects, people and ideas around Project Weave, beyond interop) is collected in [weave-big-picture](https://github.com/Project-Weave-Tech/weave-big-picture).
 
+**Add your project:** fill in [the form](https://github.com/Project-Weave-Tech/dtg-interop/issues/new?template=add-project.yml) (name, one sentence, repositories; no write access needed), or send a pull request with a starter row as [`AGENTS.md`](AGENTS.md#new-to-the-board) describes.
+
 Most rows were compiled from public sources and say so. **Every project can correct its own row:** change [`projects/<slug>/project.json`](projects/) and push to `main` (ask for write access), or send a pull request without it. Statuses, apps, repositories, anything. Every push is validated before it goes live.
 
 **Using an AI agent?** Point it at [`AGENTS.md`](AGENTS.md): files, fields, rules, the check before pushing and recipes for the common changes.

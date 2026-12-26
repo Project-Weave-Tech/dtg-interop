@@ -9,6 +9,16 @@ This board records how the implementations of the decentralized trust graph fit 
 - Nothing guessed as running. `runs` means it runs in code someone can look at, and it needs `evidence`.
 - Notes in your own words, one or two sentences, no marketing language.
 
+## New to the board
+
+You do not need write access or a full row to appear on the board. Three ways in, shortest first:
+
+1. **The form.** [Add a project](https://github.com/Project-Weave-Tech/dtg-interop/issues/new?template=add-project.yml): name, one sentence, repositories. A maintainer turns it into a row.
+2. **A starter row by pull request.** Fork, copy `projects/_template/starter.json` to `projects/<slug>/project.json` and `projects/_template/README.md` to `projects/<slug>/README.md`, set `slug` to the folder name, fill in name, purpose, repositories and today's date, and open a pull request titled `<slug>: add project`. The pull request is validated for you; nothing needs to run on your machine. Empty `stack` and `basics` are fine: add the rest later, field by field.
+3. **An agent does it.** Give your coding agent this, in your project's repository:
+
+   > Read https://github.com/Project-Weave-Tech/dtg-interop/blob/main/AGENTS.md. Fork Project-Weave-Tech/dtg-interop, add a row for this project under `projects/<slug>/` from what this repository's code and README show, state nothing as running without a link to the code, run `npm run validate`, and open a pull request titled `<slug>: add project`.
+
 ## How the board is built
 
 Six words carry the board. Use them as defined here, in files, commits and notes.
@@ -37,6 +47,7 @@ In one line: a scenario lists its needs, each project says which items it brings
 |---|---|
 | `projects/<slug>/project.json` | One project's row. Your file. |
 | `projects/<slug>/README.md` | One paragraph: what it is, who works on it, what others can try against it today. |
+| `projects/_template/starter.json` | The smallest valid row: name, purpose, repositories. Where a new project starts. |
 | `projects/<slug>/trust-tasks.json` | Optional: a long list of Trust Task types, extracted from the source. |
 | `scenarios.json` | The scenarios, each with its `needs`, `extras` and `missing`. Shared. |
 | `basics.json` | The basics. Each says what a project brings (`requires`) and what has to happen between two projects (`done`). Shared. |
@@ -135,4 +146,4 @@ Every run is appended, never edited into an earlier one. **Runs age:** the board
 
 **From the table to the file.** "Record a run" on the board opens a prefilled issue with the label `run`. Either of the two projects (or its agent) turns it into an entry in `runs.json`, then closes the issue with a link to the commit.
 
-**3. Add a new project.** Copy `projects/_template/` to `projects/<slug>/` (lowercase, hyphens), set `slug` to the folder name, fill in what you know and leave out what you do not. The template shows one entry for each of the four kinds of item (`credentials`, `trustTaskUse`, `ceremonies`, `basics`); replace the examples with your own or delete them. Set `provenance.kind` to `project`. Write the `README.md` paragraph. Validate, then push (or open a pull request if you have no write access yet).
+**3. Add a new project.** Copy `projects/_template/` to `projects/<slug>/` (lowercase, hyphens), set `slug` to the folder name, fill in what you know and leave out what you do not. For the smallest valid row start from `starter.json` in that folder instead and delete it from your copy. The template shows one entry for each of the four kinds of item (`credentials`, `trustTaskUse`, `ceremonies`, `basics`); replace the examples with your own or delete them. Set `provenance.kind` to `project`. Write the `README.md` paragraph. Validate, then push (or open a pull request if you have no write access yet).

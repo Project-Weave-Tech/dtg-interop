@@ -287,7 +287,7 @@ class Component extends DCLogic {
 
     const repo = d.repo;
     const stale = (u) => !!u && (Date.parse(d.generated) - Date.parse(u)) / 864e5 > 90;
-    const head = { generated: this.fmt(d.generated), repo, addProject: repo + '/tree/main/projects', ceremonyData: repo + '/blob/main/AGENTS.md' };
+    const head = { generated: this.fmt(d.generated), repo, addProject: repo + '/issues/new?template=add-project.yml', ceremonyData: repo + '/blob/main/AGENTS.md' };
     const HUES = ['h-blue', 'h-teal', 'h-violet', 'h-amber', 'h-pink', 'h-green', 'h-rust', 'h-sky', 'h-olive', 'h-slate'];
     const face = {};
     (d.projects || []).forEach((p, i) => {
