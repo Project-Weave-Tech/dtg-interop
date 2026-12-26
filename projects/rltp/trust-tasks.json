@@ -1,16 +1,24 @@
 {
-  "extracted": "2026-11-01",
+  "extracted": "2026-12-26",
   "method": "type URIs in spec/ and lib/src/, versions dropped",
   "sources": [
-    "https://github.com/real-life-org/trust-protocol/tree/75f1fa3997500dae30f4aa9f10ee239af969a9f2"
+    "https://github.com/real-life-org/trust-protocol/tree/2f82f390287cc65cbe99028e44b772f9779dc099"
   ],
   "types": [
     "https://real-life.org/trust-tasks/spec/access-operation",
+    "https://real-life.org/trust-tasks/spec/anchor-mapping",
+    "https://real-life.org/trust-tasks/spec/continuity-mapping",
+    "https://real-life.org/trust-tasks/spec/continuity-probe",
     "https://real-life.org/trust-tasks/spec/delivery-ack",
     "https://real-life.org/trust-tasks/spec/delivery-carrier",
     "https://real-life.org/trust-tasks/spec/encounter-bundle",
     "https://real-life.org/trust-tasks/spec/encounter-credential-delivery",
+    "https://real-life.org/trust-tasks/spec/group-star",
+    "https://real-life.org/trust-tasks/spec/introduction-ack",
+    "https://real-life.org/trust-tasks/spec/introduction-forward",
+    "https://real-life.org/trust-tasks/spec/introduction-reply",
     "https://real-life.org/trust-tasks/spec/introduction-request",
+    "https://real-life.org/trust-tasks/spec/introduction-voucher",
     "https://real-life.org/trust-tasks/spec/key-delivery",
     "https://real-life.org/trust-tasks/spec/membership-accept",
     "https://real-life.org/trust-tasks/spec/membership-evidence",
@@ -18,10 +26,21 @@
     "https://real-life.org/trust-tasks/spec/membership-prelude-reply",
     "https://real-life.org/trust-tasks/spec/membership-prelude-request",
     "https://real-life.org/trust-tasks/spec/message",
+    "https://real-life.org/trust-tasks/spec/profile",
     "https://real-life.org/trust-tasks/spec/registry-declaration",
     "https://real-life.org/trust-tasks/spec/removal-notice",
     "https://real-life.org/trust-tasks/spec/sealed-envelope",
+    "https://real-life.org/trust-tasks/spec/star",
+    "https://real-life.org/trust-tasks/spec/x-access-entry",
+    "https://real-life.org/trust-tasks/spec/x-access-page",
+    "https://real-life.org/trust-tasks/spec/x-access-sync",
+    "https://real-life.org/trust-tasks/spec/x-introduction-offer",
+    "https://real-life.org/trust-tasks/spec/x-membership-prelude-reply",
+    "https://real-life.org/trust-tasks/spec/x-membership-prelude-request",
+    "https://real-life.org/trust-tasks/spec/x-membership-welcome",
     "https://trusttasks.org/spec/trust-task-error",
-    "https://trusttasks.org/spec/trust-task-next-step"
+    "https://trusttasks.org/spec/trust-task-next-step",
+    "https://trusttasks.org/spec/vrc/relationships/issue",
+    "https://trusttasks.org/spec/vrc/relationships/propose"
   ]
 }

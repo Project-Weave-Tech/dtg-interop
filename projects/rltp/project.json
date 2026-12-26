@@ -14,21 +14,27 @@
   ],
   "apps": [
     {
+      "kind": "ios",
+      "label": "Web of Trust (App Store)",
+      "url": "https://apps.apple.com/de/app/web-of-trust/id6829947239",
+      "status": "live"
+    },
+    {
       "kind": "android",
-      "label": "Web of Trust (Play, alpha)",
-      "url": "https://play.google.com/store/apps/details?id=de.web_of_trust.app",
-      "status": "alpha"
+      "label": "Web of Trust (our F-Droid repository)",
+      "url": "https://fdroid.utopia-lab.org/fdroid/repo/",
+      "status": "live"
     },
     {
       "kind": "web",
-      "label": "web-of-trust.de",
-      "url": "https://web-of-trust.de/",
+      "label": "Web of Trust in the browser",
+      "url": "https://web-of-trust.de/app/",
       "status": "live"
     },
     {
       "kind": "simulator",
-      "label": "The app on three devices (browser)",
-      "url": "https://trust-protocol.real-life.org/simulator/network.html",
+      "label": "The workbench: the app on several phones",
+      "url": "https://web-of-trust.de/simulator/",
       "status": "live"
     },
     {
@@ -38,19 +44,19 @@
       "status": "live"
     },
     {
-      "kind": "simulator",
-      "label": "The graph",
-      "url": "https://trust-protocol.real-life.org/simulator/graph.html",
+      "kind": "other",
+      "label": "@real-life/trust-protocol on npm",
+      "url": "https://www.npmjs.com/package/@real-life/trust-protocol",
       "status": "live"
     }
   ],
   "stack": {
-    "didMethods": "did:key",
-    "credentials": "DTG RelationshipCredential (registry context v1, issuerScope pairwise, eddsa-jcs-2022); pairwise documents under a relationship MAC",
-    "transport": "TSP 1.0 through the VTI mediator, routed with direct fallback; own mediator instance; the delivery port takes further carriers",
-    "trustTasks": "Trust Tasks framework: type URI with /spec/, JSON schema, Data Integrity proof or pairwise MAC; reads trust-task-error 0.2 to 0.6",
-    "groups": "a signed, replicated authority log every member holds; no owner, no admin role; policy as data; contested authority fails closed",
-    "devices": "keys per device derived under the person, allocation of one-time keys by the person, no seed on any device (experiment E15)"
+    "didMethods": "did:key for a person's anchors, one per relationship; did:peer:2 per encounter in shared-connect",
+    "credentials": "DTG RelationshipCredential (W3C VC 2.0 with the DTG registry context v1, eddsa-jcs-2022), issued by each side in shared-connect; messages between two people under a relationship MAC",
+    "transport": "TSP 1.0 through a VTI mediator, routed with direct fallback; own mediator instance; the delivery port takes further carriers, none built",
+    "trustTasks": "Own types under real-life.org in the Trust Tasks framework; from the registry vrc/relationships/propose and issue (shared-connect), trust-task-error 0.2 to 0.6 and trust-task-next-step",
+    "groups": "a signed membership log every member holds; no owner, no admin role. Library and app run founding, admission by invitation and leaving; removal, rule changes and key epochs are specified, not built",
+    "devices": "one device per person in the library today; several devices are designed and on test benches, not built"
   },
   "facets": {
     "didMethods": [
@@ -61,6 +67,7 @@
     ],
     "trustTasks": [
       "own namespace real-life.org",
+      "vrc/relationships/*",
       "trust-task-error",
       "trust-task-next-step"
     ],
@@ -98,16 +105,16 @@
         "note": "A write is valid when issued, never because it arrived (Access §1.3): an encounter completes with no mediator reachable; delivery waits for a connection.",
         "evidence": [
           {
-            "label": "Web of Trust app (web-of-trust.de, Play alpha 3.0.x)",
-            "url": "https://github.com/real-life-org/web-of-trust"
+            "label": "Web of Trust app (apps/wot-v3)",
+            "url": "https://github.com/real-life-org/web-of-trust/tree/main/apps/wot-v3"
           },
           {
             "label": "Access layer §1.3",
             "url": "https://github.com/real-life-org/trust-protocol/blob/main/spec/access-layer.md"
           },
           {
-            "label": "Simulator: the app on three devices",
-            "url": "https://trust-protocol.real-life.org/simulator/network.html"
+            "label": "Simulator: the workbench",
+            "url": "https://web-of-trust.de/simulator/"
           }
         ]
       }
@@ -129,11 +136,19 @@
         "eddsa-jcs-2022"
       ],
       "status": "runs",
-      "note": "RelationshipCredential (pairwise), InvitationCredential (membership invite), EndorsementCredential (admission vouch, pre-core type).",
+      "note": "RelationshipCredential (each side issues one in shared-connect), InvitationCredential (membership invite), EndorsementCredential (admission vouch, pre-core type).",
       "evidence": [
         {
-          "label": "trust-protocol",
-          "url": "https://github.com/real-life-org/trust-protocol"
+          "label": "shared-connect vectors",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/vectors/shared-connect.json"
+        },
+        {
+          "label": "lib/src/shared-connect.ts",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/lib/src/shared-connect.ts"
+        },
+        {
+          "label": "lib/src/membership.ts",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/lib/src/membership.ts"
         }
       ]
     }
@@ -144,11 +159,15 @@
       "via": "mediator",
       "viaName": "own VTI mediator instance",
       "status": "runs",
-      "note": "Routed TSP; the delivery port takes further carriers.",
+      "note": "Routed TSP through the mediator. The adapter is in the library, the TSP framing in the wire binding under binding/.",
       "evidence": [
         {
-          "label": "trust-protocol",
-          "url": "https://github.com/real-life-org/trust-protocol"
+          "label": "lib/src/adapters/vti-mediator.ts",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/lib/src/adapters/vti-mediator.ts"
+        },
+        {
+          "label": "binding/: the VTI mediator wire, with live probes",
+          "url": "https://github.com/real-life-org/trust-protocol/tree/main/binding"
         }
       ]
     },
@@ -156,11 +175,11 @@
       "protocol": "TSP 1.0",
       "via": "direct",
       "status": "building",
-      "note": "Direct fallback, specified.",
+      "note": "Direct mode as the fallback when a routed deposit stays unacknowledged; in the adapter.",
       "evidence": [
         {
-          "label": "trust-protocol",
-          "url": "https://github.com/real-life-org/trust-protocol"
+          "label": "lib/src/adapters/vti-mediator.ts",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/lib/src/adapters/vti-mediator.ts"
         }
       ]
     }
@@ -170,11 +189,15 @@
       "protocol": "RLTP replication",
       "via": "key-blind carrier",
       "status": "building",
-      "note": "Replication contract and carrier library; key agreement behind a port (see group keys).",
+      "note": "Stage 1: the group's membership log is exchanged among the members along the invitation edges. No registered replication adapter and no key distribution yet.",
       "evidence": [
         {
-          "label": "trust-protocol",
-          "url": "https://github.com/real-life-org/trust-protocol"
+          "label": "lib/src/access/exchange.ts",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/lib/src/access/exchange.ts"
+        },
+        {
+          "label": "spec/status.json: what the library builds today",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/spec/status.json"
         }
       ]
     }
@@ -194,11 +217,19 @@
       }
     ],
     "typesFile": "trust-tasks.json",
-    "note": "Own types in the Trust Tasks framework; from the registry it reads trust-task-error (0.2 to 0.6) and trust-task-next-step.",
+    "note": "Own types in the Trust Tasks framework. From the registry: vrc/relationships/propose and issue in shared-connect, trust-task-error (sent as 0.5, read 0.2 to 0.6) and trust-task-next-step.",
     "evidence": [
       {
-        "label": "trust-protocol",
-        "url": "https://github.com/real-life-org/trust-protocol"
+        "label": "lib/src/task-uri.ts",
+        "url": "https://github.com/real-life-org/trust-protocol/blob/main/lib/src/task-uri.ts"
+      },
+      {
+        "label": "schemas/",
+        "url": "https://github.com/real-life-org/trust-protocol/tree/main/schemas"
+      },
+      {
+        "label": "lib/src/shared-connect.ts",
+        "url": "https://github.com/real-life-org/trust-protocol/blob/main/lib/src/shared-connect.ts"
       }
     ],
     "documentProof": [
@@ -210,8 +241,12 @@
   "basics": {
     "shared-room": {
       "status": "spec",
-      "note": "We have no groups in running code. Membership and replication are specifications with a test bench; the replication contract describes joining a foreign data room as a key-blind carrier. A spike that joined an OpenVTC Data Room used OpenVTC's own client and shows nothing about RLTP.",
+      "note": "Groups run in the library and the app as a membership log: founding, admission, leaving. No group key agreement is built, so there is no encrypted shared state a client of another implementation could join. A spike that joined an OpenVTC Data Room used OpenVTC's own client and shows nothing about RLTP.",
       "evidence": [
+        {
+          "label": "spec/status.json: what the library builds today",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/spec/status.json"
+        },
         {
           "label": "Replication Contract 0.26",
           "url": "https://github.com/real-life-org/trust-protocol/blob/main/spec/replication-contract.md"
@@ -224,11 +259,11 @@
     },
     "trust-network": {
       "status": "n/a",
-      "note": "See 3a."
+      "note": "No registry and no chain of recognition between communities; see registry-lookup."
     },
     "did-resolution": {
       "status": "open",
-      "note": "did:key and did:peer:2 resolve locally without a network; did:webvh (OpenVTC, Keyring) and did:scid (Trust Stackers) are not resolved, so the requirement is not met toward those counterparts.",
+      "note": "did:key and did:peer:2 resolve locally without a network, which the runs with Consensual and Keyring used; did:webvh (OpenVTC, Keyring) and did:scid (Trust Stackers) are not resolved, so the requirement is not met toward those identifiers.",
       "evidence": [
         {
           "label": "identity-derivation.json",
@@ -274,17 +309,21 @@
     },
     "error-answers": {
       "status": "vectors",
-      "note": "Reads trust-task-error 0.2 to 0.6 as answers; the states each one leaves are in the envelope vector.",
+      "note": "Reads trust-task-error 0.2 to 0.6 as answers; the states each one leaves are in the envelope vector. A decline in shared-connect is sent as trust-task-error 0.5.",
       "evidence": [
         {
           "label": "vti-sealed-envelope.json",
           "url": "https://github.com/real-life-org/trust-protocol/blob/main/vectors/vti-sealed-envelope.json"
+        },
+        {
+          "label": "lib/src/shared-connect.ts",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/lib/src/shared-connect.ts"
         }
       ]
     },
     "newcomer-history": {
       "status": "spec",
-      "note": "History through the key chain; the retained set decides what a newcomer may open (Membership Tasks §1.3). Runs in the test bench, not in the app."
+      "note": "History through the key chain; the retained set decides what a newcomer may open (Membership Tasks §1.3). Specified; key distribution is not built."
     },
     "captured-device": {
       "status": "spec",
@@ -298,24 +337,28 @@
     },
     "multi-device": {
       "status": "spec",
-      "note": "Experiment E15: keys per device, allocation by the person, 20 test cases in the experiment code; core merged, restore lifecycle open; no vectors and not in the app.",
+      "note": "One device per person in the library today. Several devices under one person, each with a key of its own, are designed and tried on test benches; no vectors, not in the library or the app.",
       "evidence": [
         {
-          "label": "mehrgeraet-k2 notes",
-          "url": "https://github.com/real-life-org/port-experimente/blob/main/src/candidates/mehrgeraet-k2/NOTES.md"
+          "label": "spec/status.json: what the library builds today",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/spec/status.json"
+        },
+        {
+          "label": "port-experimente: src/lab/log-foundation",
+          "url": "https://github.com/real-life-org/port-experimente/tree/main/src/lab/log-foundation"
         }
       ]
     },
     "traditional-tools": {
       "status": "spec",
-      "note": "A group points at its data (document.attach) and a tool asks only who belongs through the authorization view; not built."
+      "note": "A group points at its data (document.attach) and a tool asks only who belongs through the authorization view; authorization views are not built."
     }
   },
   "provenance": {
     "kind": "project",
-    "date": "2026-10-31"
+    "date": "2026-12-26"
   },
-  "updated": "2026-11-19",
+  "updated": "2026-12-26",
   "ceremonies": [
     {
       "ceremony": "shared-connect",
@@ -324,11 +367,15 @@
         "responder"
       ],
       "status": "runs",
-      "note": "In the Web of Trust app since app-v3.2.1, both roles, through a VTI mediator; one did:peer:2 per encounter. Co-author of the proposal.",
+      "note": "How the Web of Trust app connects people, both roles, through a VTI mediator; one did:peer:2 per encounter. Holder acts in the library. Co-author of the proposal.",
       "evidence": [
         {
           "label": "web-of-trust PR 530: the ceremony in the app, both directions",
           "url": "https://github.com/real-life-org/web-of-trust/pull/530"
+        },
+        {
+          "label": "lib/src/shared-connect-holder.ts",
+          "url": "https://github.com/real-life-org/trust-protocol/blob/main/lib/src/shared-connect-holder.ts"
         },
         {
           "label": "shared-connect.ceremony.json",
