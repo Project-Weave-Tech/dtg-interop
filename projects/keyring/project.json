@@ -1,6 +1,7 @@
 {
   "slug": "keyring",
   "name": "OpenVTI Keyring",
+  "shortName": "Keyring",
   "purpose": "Phone wallet for your own identity, your relationships and the communities you belong to.",
   "logo": "logo-keyring.png",
   "licence": "Apache-2.0",
@@ -10,8 +11,14 @@
   "apps": [
     {
       "kind": "android",
-      "label": "OpenVTI Keyring on Google Play (open testing)",
-      "url": "https://play.google.com/store/apps/details?id=org.openvti.keyring",
+      "label": "Keyring Wallet on Google Play",
+      "url": "https://play.google.com/store/apps/details?id=asml.bkc.harvard.wallet",
+      "status": "alpha"
+    },
+    {
+      "kind": "android",
+      "label": "OpenVTI Keyring: Google Play open testing (sign-in)",
+      "url": "https://play.google.com/apps/testing/org.openvti.keyring",
       "status": "beta"
     },
     {
