@@ -5,13 +5,23 @@
   "website": "https://openvtc.net",
   "docs": "https://firstperson.dev/",
   "logo": "https://github.com/OpenVTC.png?size=96",
-  "licence": "Apache-2.0 (VTI, openvtc, dtg-credentials); tsp-conformance and vti-setup without a stated licence",
+  "licence": "Apache-2.0 (most repositories); predicate-credential-system MIT; tsp-conformance, vti-setup and vta-browser-plugin without a stated licence",
   "repositories": [
     "https://github.com/OpenVTC/verifiable-trust-infrastructure",
     "https://github.com/OpenVTC/openvtc",
     "https://github.com/OpenVTC/dtg-credentials",
     "https://github.com/OpenVTC/tsp-conformance",
-    "https://github.com/OpenVTC/vti-setup"
+    "https://github.com/OpenVTC/vti-setup",
+    "https://github.com/OpenVTC/vti-didcomm-js",
+    "https://github.com/OpenVTC/vta-browser-plugin",
+    "https://github.com/OpenVTC/vta-developer-kit",
+    "https://github.com/OpenVTC/vta-mobile-agent-ios",
+    "https://github.com/OpenVTC/vti-push-gateway",
+    "https://github.com/OpenVTC/rp-sdk-js",
+    "https://github.com/OpenVTC/verifiable-trust-network",
+    "https://github.com/OpenVTC/verifiable-git-infrastructure",
+    "https://github.com/OpenVTC/vta-agent-memory",
+    "https://github.com/OpenVTC/predicate-credential-system"
   ],
   "apps": [
     {
@@ -28,17 +38,18 @@
     }
   ],
   "stack": {
-    "didMethods": "did:webvh, did:key",
+    "didMethods": "did:webvh, did:key; did:peer:2 also in the code",
     "credentials": "DTG Core Credentials (VC 2.0): VMC, VRC, VIC, VEC, VWC, VAC, VDC; digest SHA-256 over JCS",
-    "transport": "TSP 1.0 (also DIDComm v2, REST); Affinidi and own mediators",
-    "trustTasks": "Trust Tasks framework as the operation layer; trust-tasks-rs",
-    "groups": "Verifiable Trust Communities (VTC) on a trust agent with policies; VMC/VEC issuance; trust registry",
+    "transport": "TSP 1.0, DIDComm v2 or HTTPS for every Trust Task; Affinidi and own mediators",
+    "trustTasks": "Trust Tasks framework as the operation layer: every wire operation is bound to a versioned task; about 600 registry types in the Rust source (vtc, vta, rooms, hcp, persona, auth, vtn, voting)",
+    "groups": "Verifiable Trust Communities (VTC) on a trust agent with policies; VMC/VEC issuance; trust registry; data rooms, witness and voting services",
     "devices": "keys in the Verifiable Trust Agent (VTA); did:webvh for personas, trust agents and rooms, did:key for members and apps"
   },
   "facets": {
     "didMethods": [
       "did:webvh",
-      "did:key"
+      "did:key",
+      "did:peer"
     ],
     "keys": [
       "agent (VTA)"
@@ -88,7 +99,7 @@
         "ecdsa-jcs-2019"
       ],
       "status": "runs",
-      "note": "DTG Core Credentials; pre-core Endorsement/Witness types are refused at parse.",
+      "note": "DTG Core Credentials; pre-core Endorsement/Witness types are refused at parse. eddsa-rdfc-2022 and bbs-2023 also appear in the code.",
       "evidence": [
         {
           "label": "dtg-credentials",
@@ -163,7 +174,7 @@
       }
     ],
     "typesFile": "trust-tasks.json",
-    "note": "Every wire operation is bound to a versioned Trust Task; trust-tasks-rs. OpenVTC maintains the registry.",
+    "note": "Every wire operation is bound to a versioned Trust Task, carried over TSP, DIDComm or HTTPS. OpenVTC maintains the registry.",
     "evidence": [
       {
         "label": "verifiable-trust-infrastructure",
@@ -270,14 +281,14 @@
   },
   "provenance": {
     "kind": "public",
-    "date": "2026-10-30",
+    "date": "2026-12-26",
     "sources": [
       "https://github.com/OpenVTC",
       "https://firstperson.dev/",
       "https://www.firstperson.network/white-paper"
     ]
   },
-  "updated": "2026-11-01",
+  "updated": "2026-12-26",
   "ceremonies": [
     {
       "ceremony": "vtc-member-onboarding",
