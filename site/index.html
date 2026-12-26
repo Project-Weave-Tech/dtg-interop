@@ -185,7 +185,7 @@ body{margin:0;background:#F6F6F3}
 .st-implemented{background:var(--green-b);color:var(--green-t);border-color:transparent}
 .agenttext{width:100%;min-height:96px;box-sizing:border-box;margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-family:"IBM Plex Mono",monospace;font-size:11.5px;line-height:1.45;resize:vertical}
 .btn-icon{width:40px;height:40px;padding:0;justify-content:center}
-.ttcell{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.ttcell{display:flex;flex-wrap:wrap;gap:4px;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-align:left;text-decoration:none}
 .ttcell:hover .tchip{box-shadow:0 2px 6px rgba(0,0,0,.12)}
 .tt-runs{background:var(--green-b);color:var(--green-t);border-color:transparent}
 .tt-building{background:var(--blue-b);color:var(--blue-t);border-color:transparent}
@@ -210,6 +210,9 @@ body{margin:0;background:#F6F6F3}
 .vname{font-size:11.5px;color:var(--muted)}
 .creds{display:flex;flex-direction:column;gap:6px;width:100%}
 .cred{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.credlink{text-decoration:none}
+.credlink:hover .tchip{box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.credlink:hover .proofb{color:var(--ink)}
 .proofb{background:none;border:0;padding:0 2px;font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--muted);cursor:pointer}
 .proofb:hover{color:var(--ink);text-decoration:underline}
 .proofb.on{color:var(--accent);text-decoration:underline}
@@ -259,7 +262,7 @@ body{margin:0;background:#F6F6F3}
 <sc-if value="{{ready}}" hint-placeholder-val="{{ true }}">
 <div class="wrap">
 <section class="block" aria-labelledby="h-projects">
-<div class="bhead"><h2 id="h-projects">Projects</h2><p>One row per implementation. Open a name for details; click a value to filter.</p>
+<div class="bhead"><h2 id="h-projects">Projects</h2><p>One row per implementation. Open a name for details; click a value to filter. Credentials and Trust Tasks open their own pages.</p>
 <div class="tools"><button class="btn {{filterBtnCls}}" type="button" aria-expanded="{{showFilters}}" sc-camel-on-click="{{toggleFilters}}">Filter{{filterCount}}</button><button class="btn {{colBtnCls}}" type="button" aria-expanded="{{showColumns}}" sc-camel-on-click="{{toggleColumns}}">Columns{{hiddenCount}}</button></div></div>
 <sc-if value="{{showColumns}}" hint-placeholder-val="{{ false }}"><div class="panel"><div class="frow"><span class="plbl">Show</span><div class="chips"><sc-for list="{{colToggles}}" as="c" hint-placeholder-count="12"><button class="fchip {{c.cls}}" type="button" aria-pressed="{{c.on}}" sc-camel-on-click="{{c.toggle}}">{{c.label}}</button></sc-for></div></div><div class="frow"><span class="plbl"></span><div class="chips"><button class="linkbtn" type="button" sc-camel-on-click="{{showAllCols}}">show all</button></div></div></div></sc-if>
 <sc-if value="{{showFilters}}" hint-placeholder-val="{{ false }}"><div class="panel"><sc-for list="{{filterGroups}}" as="g" hint-placeholder-count="11"><div class="frow"><span class="plbl">{{g.label}}</span><div class="chips"><sc-for list="{{g.values}}" as="v" hint-placeholder-count="3"><button class="fchip {{v.cls}}" type="button" aria-pressed="{{v.on}}" sc-camel-on-click="{{v.toggle}}"><span class="fdot {{v.hue}}" aria-hidden="true"></span>{{v.label}}<span class="cnt">{{v.count}}</span></button></sc-for></div></div></sc-for></div></sc-if>
@@ -272,8 +275,8 @@ body{margin:0;background:#F6F6F3}
 <sc-for list="{{p.cells}}" as="c" hint-placeholder-count="12"><div class="cell">
 <sc-if value="{{c.unknown}}" hint-placeholder-val="{{ false }}"><span class="unk" title="not known; correct the row if you know">?</span></sc-if>
 <sc-if value="{{c.none}}" hint-placeholder-val="{{ false }}"><span class="muted">–</span></sc-if>
-<sc-if value="{{c.tt}}" hint-placeholder-val="{{ false }}"><button class="ttcell" type="button" title="{{c.ttTitle}}" sc-camel-on-click="{{c.openTT}}"><span class="sdot sd-{{c.ttStatus}}" role="img" title="{{c.ttStatus}}" aria-label="{{c.ttStatus}}"></span><sc-for list="{{c.ttParts}}" as="x" hint-placeholder-count="1"><span class="tchip {{x.hue}}">{{x.label}}</span></sc-for></button></sc-if>
-<sc-if value="{{c.cred}}" hint-placeholder-val="{{ false }}"><div class="creds"><sc-for list="{{c.creds}}" as="e" hint-placeholder-count="1"><div class="cred" title="{{e.title}}"><span class="sdot sd-{{e.status}}" role="img" title="{{e.status}}" aria-label="{{e.status}}"></span><button class="tchip {{e.mHue}} {{e.mOn}}" type="button" aria-pressed="{{e.mPressed}}" sc-camel-on-click="{{e.mToggle}}">{{e.model}}</button><sc-for list="{{e.proofs}}" as="x" hint-placeholder-count="1"><button class="proofb {{x.on}}" type="button" title="Show only projects with this proof" aria-pressed="{{x.pressed}}" sc-camel-on-click="{{x.toggle}}">{{x.label}}</button></sc-for><sc-for list="{{e.fams}}" as="f" hint-placeholder-count="1"><button class="tchip {{f.hue}} {{f.on}}" type="button" title="{{f.title}}" aria-pressed="{{f.pressed}}" sc-camel-on-click="{{f.toggle}}">{{f.label}}</button></sc-for></div></sc-for></div></sc-if>
+<sc-if value="{{c.tt}}" hint-placeholder-val="{{ false }}"><a class="ttcell" href="{{c.ttHref}}" title="{{c.ttTitle}}"><span class="sdot sd-{{c.ttStatus}}" role="img" title="{{c.ttStatus}}" aria-label="{{c.ttStatus}}"></span><sc-for list="{{c.ttParts}}" as="x" hint-placeholder-count="1"><span class="tchip {{x.hue}}">{{x.label}}</span></sc-for></a></sc-if>
+<sc-if value="{{c.cred}}" hint-placeholder-val="{{ false }}"><div class="creds"><sc-for list="{{c.creds}}" as="e" hint-placeholder-count="1"><a class="cred credlink" href="{{e.href}}" title="{{e.title}}"><span class="sdot sd-{{e.status}}" role="img" title="{{e.status}}" aria-label="{{e.status}}"></span><span class="tchip {{e.mHue}}">{{e.model}}</span><sc-for list="{{e.proofs}}" as="x" hint-placeholder-count="1"><span class="proofb">{{x.label}}</span></sc-for><sc-for list="{{e.fams}}" as="f" hint-placeholder-count="1"><span class="tchip {{f.hue}}" title="{{f.title}}">{{f.label}}</span></sc-for></a></sc-for></div></sc-if>
 <sc-if value="{{c.lane}}" hint-placeholder-val="{{ false }}"><div class="creds"><sc-for list="{{c.lanes}}" as="e" hint-placeholder-count="1"><div class="cred" title="{{e.title}}"><span class="sdot sd-{{e.status}}" role="img" aria-label="{{e.status}}"></span><button class="tchip {{e.pHue}} {{e.pOn}}" type="button" aria-pressed="{{e.pPressed}}" sc-camel-on-click="{{e.pToggle}}">{{e.protocol}}</button><span class="muted" aria-hidden="true">→</span><button class="tchip {{e.vHue}} {{e.vOn}}" type="button" aria-pressed="{{e.vPressed}}" sc-camel-on-click="{{e.vToggle}}">{{e.via}}</button><span class="vname">{{e.viaName}}</span></div></sc-for></div></sc-if>
 <sc-for list="{{c.items}}" as="v" hint-placeholder-count="1"><sc-if value="{{v.link}}" hint-placeholder-val="{{ false }}"><a class="vlink {{v.cls}}" href="{{v.url}}" target="_blank" rel="noopener" title="{{v.title}}"><sc-if value="{{v.hot}}" hint-placeholder-val="{{ false }}"><span class="pulse" aria-hidden="true"></span></sc-if><sc-if value="{{v.cold}}" hint-placeholder-val="{{ false }}"><span class="still" style="background: {{v.dot}}" aria-hidden="true"></span></sc-if>{{v.label}}</a></sc-if><sc-if value="{{v.chip}}" hint-placeholder-val="{{ true }}"><button class="tchip {{v.hue}} {{v.on}}" type="button" title="{{v.title}}" aria-pressed="{{v.pressed}}" sc-camel-on-click="{{v.toggle}}"><sc-if value="{{v.hasStatus}}" hint-placeholder-val="{{ false }}"><span class="sdot sd-{{v.status}}" role="img" aria-label="{{v.status}}" style="margin-right: 6px"></span></sc-if>{{v.label}}</button></sc-if><sc-if value="{{v.ok}}" hint-placeholder-val="{{ false }}"><button class="offb ok {{v.on}}" type="button" title="{{v.title}}" aria-pressed="{{v.pressed}}" sc-camel-on-click="{{v.toggle}}"><span class="ico h-green"><svg width="13" height="13" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7"></path></svg></span>yes</button></sc-if><sc-if value="{{v.bad}}" hint-placeholder-val="{{ false }}"><button class="offb bad {{v.on}}" type="button" title="{{v.title}}" aria-pressed="{{v.pressed}}" sc-camel-on-click="{{v.toggle}}"><span class="ico h-red"><svg width="12" height="12" sc-camel-view-box="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"></path></svg></span>no</button></sc-if></sc-for>
 <sc-if value="{{c.hasText}}" hint-placeholder-val="{{ false }}"><span class="muted" style="font-size: 12px" title="{{c.textTitle}}">{{c.text}}</span></sc-if>
@@ -356,7 +359,7 @@ body{margin:0;background:#F6F6F3}
 </div>
 </sc-if>
 <sc-if value="{{pp.tt.has}}" hint-placeholder-val="{{ false }}">
-<div class="sec" id="tt-sec">
+<div class="sec">
 <h4>Trust Tasks</h4>
 <div class="chips" style="align-items: center; margin-bottom: 8px"><span class="pill tt-{{pp.tt.status}}">{{pp.tt.status}}</span><sc-for list="{{pp.tt.parts}}" as="x" hint-placeholder-count="1"><span class="tchip {{x.hue}}">{{x.label}}</span></sc-for></div>
 <p class="muted" style="margin: 0 0 10px; font-size: 12.5px">{{pp.tt.note}}</p>
@@ -423,11 +426,6 @@ class Component extends DCLogic {
       .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       .then((data) => this.setState({ data }))
       .catch((e) => this.setState({ err: String((e && e.message) || e) }));
-  }
-  componentDidUpdate() {
-    if (!this.state.scrollTT) return;
-    const el = document.getElementById('tt-sec');
-    if (el) { el.scrollIntoView({ block: 'start' }); this.setState({ scrollTT: false }); }
   }
   componentWillUnmount() { window.removeEventListener('hashchange', this.onHash); }
   copyText(text) {
@@ -584,16 +582,15 @@ class Component extends DCLogic {
           cred: true, none: p.credentials.length === 0, items: [], more: false, moreN: 0,
           creds: p.credentials.map((e) => {
             const fams = {}; (e.profiles || []).forEach((x) => { const f = famOfProfile(x); (fams[f] = fams[f] || []).push(x); });
-            const mOn = (filters.credentials || []).indexOf(e.model) >= 0;
             return {
-              model: e.model, mHue: hueFor('credentials', e.model), mOn: mOn ? 'on' : '', mPressed: mOn, mToggle: setFilter('credentials', e.model),
+              model: e.model, mHue: hueFor('credentials', e.model), href: 'credentials.html#p-' + p.slug,
               status: e.status, title: e.note || '',
               fams: Object.keys(fams).map((f) => {
-                const on = (filters.credFamily || []).indexOf(f) >= 0; const pre = /pre-core/.test(f);
+                const pre = /pre-core/.test(f);
                 const notes = fams[f].map((x) => (CP[x] && CP[x].note) ? x + ': ' + CP[x].note : '').filter(Boolean);
-                return { label: (pre ? '⚠ ' : '') + f + ' · ' + fams[f].length, hue: hueFor('credFamily', f), on: on ? 'on' : '', pressed: on, toggle: setFilter('credFamily', f), title: fams[f].join(', ') + (notes.length ? ' · ' + notes.join(' ') : '') };
+                return { label: (pre ? '⚠ ' : '') + f + ' · ' + fams[f].length, hue: hueFor('credFamily', f), title: fams[f].join(', ') + (notes.length ? ' · ' + notes.join(' ') : '') };
               }),
-              proofs: (e.proof || []).map((x) => { const on = (filters.credProof || []).indexOf(x) >= 0; return { label: x, on: on ? 'on' : '', pressed: on, toggle: setFilter('credProof', x) }; }),
+              proofs: (e.proof || []).map((x) => ({ label: x })),
             };
           }),
         };
@@ -603,7 +600,7 @@ class Component extends DCLogic {
         if (!u) return { unknown: true, none: false, items: [], more: false, moreN: 0 };
         if (u.status === 'none') return { unknown: false, none: true, items: [], more: false, moreN: 0 };
         const parts = ttParts(u);
-        return { tt: true, items: [], more: false, moreN: 0, ttStatus: u.status, ttParts: parts, openTT: () => this.setState({ open: p.slug, scrollTT: true }), ttTitle: (u.note || u.status) + (parts.length ? ' · open the full list' : '') };
+        return { tt: true, items: [], more: false, moreN: 0, ttStatus: u.status, ttParts: parts, ttHref: 'trust-tasks.html#p-' + p.slug, ttTitle: (u.note || u.status) + ' · open the Trust Tasks page' };
       }
       const v = fv(p, k);
       if (v === null) return { unknown: true, none: false, items: [], more: false, moreN: 0 };
